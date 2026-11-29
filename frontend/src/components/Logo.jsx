@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import logo from '../logo.png';
+import logo from '../assets/logo-sunil.png';
 import '../assets/styles.css';
 
 export default function Logo() {
@@ -9,10 +9,9 @@ export default function Logo() {
   return (
     <div className="logo-container" onClick={() => navigate('/customerhome')}>
       <img
-        src={logo} // Use the imported image
+        src={logo}
         alt="SalesSavvy Logo"
-        className="logo-image" // Updated class name
-        onError={(e) => { e.target.src = 'fallback-logo.png'; }} // Fallback for image error
+        className="logo-image"
       />
       <span className="logo-text">SalesSavvy</span>
     </div>

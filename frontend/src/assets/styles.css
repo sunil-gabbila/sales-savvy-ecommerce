@@ -26,7 +26,7 @@ body {
   margin: 0;
   height:100vh;
   width:100vw;
-  background-image: url('/background.png');
+  background-image: url('/page-background.jpg');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -42,7 +42,7 @@ body {
   margin: 0;
   height:100vh;
   width:100vw;
-  background-image: url('/background1.png');
+  background-image: url('/page-background.jpg');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -519,23 +519,32 @@ nav button:hover {
 .logo-container {
   display: flex;
   align-items: center;
+  gap: 10px;
+  width: max-content;
+  padding: 5px 14px 5px 5px;
+  border: 1px solid rgba(246, 215, 120, 0.6);
+  border-radius: 10px;
+  background-color: #202328;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
   cursor: pointer;
 }
 
 /* Logo Image */
 .logo-image {
-  width: 60px;
-  height: 60px;
-  margin-right: 8px;
-  border-radius: 50%; /* Makes the logo circular */
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow */
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 7px;
+  object-fit: contain;
 }
 
 /* Logo Text */
 .logo-text {
-  font-size: 1.8rem;
+  font-size: 1.35rem;
   font-weight: bold;
-  color: black;
+  color: #f6d778;
+  white-space: nowrap;
 }
 span.username {
   color: darkred;
