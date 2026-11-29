@@ -244,7 +244,7 @@ docker compose up -d --build
 Java Backend Developer | Full-Stack Developer
 
 - GitHub: https://github.com/sunil-gabbila
-- LinkedIn: Add your LinkedIn profile URL
+- LinkedIn: https://www.linkedin.com/in/sunil-gabbila2003
 
 ---
 
