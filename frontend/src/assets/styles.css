@@ -1,4 +1,4 @@
-*::-webkit-scrollbar {
+﻿*::-webkit-scrollbar {
   display: none; /* For Chrome, Safari, and Edge */
 }
 
@@ -26,7 +26,7 @@ body {
   margin: 0;
   height:100vh;
   width:100vw;
-  background-image: url('./background.png');
+  background-image: url('/background.png');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -42,7 +42,7 @@ body {
   margin: 0;
   height:100vh;
   width:100vw;
-  background-image: url('./background1.png');
+  background-image: url('/background1.png');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -50,11 +50,12 @@ body {
 
 /* Form Container */
 .form-container {
+  width: min(100%, 420px);
+  padding: 36px;
+  box-sizing: border-box;
   background: white;
-  padding: 24px;
   border-radius: 12px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  width: 400px;
   text-align: center;
 }
 
@@ -549,7 +550,7 @@ span.username {
 }
 
 .maindiv{
-  background-image: url('shipped.jpg');
+  background-image: url('/shipped.jpg');
 background-size: cover;
 background-attachment: fixed;  
 }

@@ -1,4 +1,4 @@
-// RegistrationPage.jsx
+﻿// RegistrationPage.jsx
 import React, { useState } from 'react';
 import '../assets/styles.css';
 
@@ -7,27 +7,46 @@ export default function RegistrationPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('');
+  const [adminRegistrationKey, setAdminRegistrationKey] = useState('');
   const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(null);
 
   const handleSignUp = async (e) => {
     e.preventDefault();
-    setError(null); // Clear previous errors
+    setError(null);
+    setSuccess(null);
 
     try {
-      const response = await fetch('http://localhost:9090/api/users/register', {
-        method: 'POST', 
+      const response = await fetch('/api/users/register', {
+        method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ username, email, password, role }),
+        body: JSON.stringify({
+          username,
+          email,
+          password,
+          role,
+          adminRegistrationKey
+        }),
       });
-      
+
       const data = await response.json();
 
       if (response.ok) {
         console.log('User registered successfully:', data);
-        // Redirect to login page
-        window.location.href = '/';
+
+        if (role === 'ADMIN') {
+          setSuccess(
+            'Admin registered successfully! Your account has been created. Redirecting to Admin Login...'
+          );
+
+          setTimeout(() => {
+            window.location.assign('/admin');
+          }, 3000);
+        } else {
+          window.location.assign('/');
+        }
       } else {
         throw new Error(data.error || 'Registration failed');
       }
@@ -35,12 +54,21 @@ export default function RegistrationPage() {
       setError(err.message);
     }
   };
-
   return (
     <div className="page-container">
       <div className="form-container">
         <h1 className="form-title">Register</h1>
         {error && <p className="error-message">{error}</p>}
+
+        {success && (
+          <p
+            className="success-message"
+            role="status"
+            style={{ color: 'green', fontWeight: 'bold' }}
+          >
+            {success}
+          </p>
+        )}
         <form onSubmit={handleSignUp} className="form-content">
           <div className="form-group">
             <label htmlFor="username" className="form-label">Username</label>
@@ -89,8 +117,23 @@ export default function RegistrationPage() {
             >
               <option value="" disabled>Select your role</option>
               <option value="CUSTOMER">Customer</option>
+              <option value="ADMIN">Admin</option>
             </select>
           </div>
+          {role === 'ADMIN' && (
+            <div className="form-group">
+              <label htmlFor="adminRegistrationKey" className="form-label">Admin registration key</label>
+              <input
+                id="adminRegistrationKey"
+                type="password"
+                value={adminRegistrationKey}
+                onChange={(e) => setAdminRegistrationKey(e.target.value)}
+                required
+                className="form-input"
+                autoComplete="off"
+              />
+            </div>
+          )}
           <button type="submit" className="form-button">Sign Up</button>
         </form>
         <p className="form-footer">
@@ -101,3 +144,6 @@ export default function RegistrationPage() {
     </div>
   );
 }
+
+
+

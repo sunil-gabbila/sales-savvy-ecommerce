@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.kodnest.salessavvy.dto.RegistrationRequest;
 import com.kodnest.salessavvy.entity.User;
 import com.kodnest.salessavvy.service.UserService;
 
@@ -25,10 +26,16 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<?> registerUser(@RequestBody User user) {
+    public ResponseEntity<?> registerUser(@RequestBody RegistrationRequest request) {
         try {
-            User registeredUser = userService.registerUser(user);
-            return ResponseEntity.ok(Map.of("message", "User registered successfully", "user", registeredUser));
+            User registeredUser = userService.registerUser(request);
+            return ResponseEntity.ok(Map.of(
+                    "message", "User registered successfully",
+                    "user", Map.of(
+                            "userId", registeredUser.getUserId(),
+                            "username", registeredUser.getUsername(),
+                            "email", registeredUser.getEmail(),
+                            "role", registeredUser.getRole().name())));
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }

@@ -104,7 +104,9 @@ public class AuthenticationFilter implements Filter {
             return;
         }
 
-        if (requestURI.startsWith("/api/") && role != Role.CUSTOMER) {
+        if (requestURI.startsWith("/api/")
+            && !"/api/auth/logout".equals(requestURI)
+            && role != Role.CUSTOMER) {
             sendErrorResponse(httpResponse, HttpServletResponse.SC_FORBIDDEN, "Forbidden: Customer access required");
             return;
         }

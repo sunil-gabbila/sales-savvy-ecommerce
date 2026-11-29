@@ -6,7 +6,7 @@ import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -46,7 +46,7 @@ public class AdminUserController {
          }
     }
 
-    @GetMapping("/getbyid")
+    @PostMapping("/getbyid")
     public ResponseEntity<?> getUserById(@RequestBody Map<String, Integer> userRequest) {
     	 try {
              Integer userId = userRequest.get("userId");

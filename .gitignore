@@ -38,3 +38,6 @@ frontend/dist/
 frontend/.vite/
 frontend/.env*
 !frontend/.env.example
+.env
+.env.*
+!.env.example

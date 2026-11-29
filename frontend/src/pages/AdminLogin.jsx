@@ -18,7 +18,7 @@ export default function LoginPage() {
     }
 
     try {
-      const response = await fetch("http://localhost:9090/api/auth/login", {
+      const response = await fetch("/api/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -30,12 +30,11 @@ export default function LoginPage() {
       const data = await response.json();
 
       if (response.ok) {
-        if (data.role === "CUSTOMER") {
-          navigate("/customerhome");
-        } else if (data.role === "ADMIN") {
+        if (data.role === "ADMIN") {
+          sessionStorage.setItem("role", data.role);
           navigate("/admindashboard");
         } else {
-          navigate("/admin"); // Redirect to a default page if role is unknown
+          setError("This account does not have administrator access.");
         }
       } else {
         const errorMessage =

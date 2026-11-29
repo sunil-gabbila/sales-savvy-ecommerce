@@ -18,7 +18,7 @@ export default function LoginPage() {
     }
 
     try {
-      const response = await fetch("http://localhost:9090/api/auth/login", {
+      const response = await fetch("/api/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -31,8 +31,10 @@ export default function LoginPage() {
 
       if (response.ok) {
         if (data.role === "CUSTOMER") {
+          sessionStorage.setItem("role", data.role);
           navigate("/customerhome");
         } else if (data.role === "ADMIN") {
+          sessionStorage.setItem("role", data.role);
           navigate("/admindashboard");
         } else {
           navigate("/"); // Redirect to a default page if role is unknown
