@@ -22,35 +22,58 @@ A full-stack e-commerce application built with **Java, Spring Boot, React, and M
 - **Sales Reports:** Daily, monthly, and yearly sales reports.
 - **Docker Deployment:** Containerized frontend and backend with Nginx.
 
-## 🖥️ Application Screenshots
+# 🖥️ Application Screenshots
 
-### Customer Application
+## 👤 Customer Application
 
-| Home Page | Registration |
-|---|---|
-| ![Home](<img width="1920" height="1020" alt="2026-11-30" src="https://github.com/user-attachments/assets/5e6cb50e-69f4-48fe-aa9d-bcbe8e028490" />
-) | ![Registration](<img width="1920" height="1020" alt="2026-11-30 (8)" src="https://github.com/user-attachments/assets/00092f62-1bd2-4940-b962-7b5a99bd599b" />
-) |
+Explore the customer-facing interface of Sales Savvy.
 
-| Customer Dashboard | Shopping Cart |
-|---|---|
-| ![Dashboard](<img width="1920" height="1020" alt="2026-11-30 (5)" src="https://github.com/user-attachments/assets/42efefb2-f138-42b3-9282-761f351fcc1c" />
-) | ![Cart](<img width="1920" height="1020" alt="2026-11-30 (3)" src="https://github.com/user-attachments/assets/49125c4c-23b1-4a88-a069-8f0beda1de92" />
-) |
+<table>
+  <tr>
+    <td align="center"><strong>🏠 Home Page</strong></td>
+    <td align="center"><strong>📝 User Registration</strong></td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/5e6cb50e-69f4-48fe-aa9d-bcbe8e028490" width="100%" alt="Customer Home Page"/></td>
+    <td><img src="https://github.com/user-attachments/assets/00092f62-1bd2-4940-b962-7b5a99bd599b" width="100%" alt="User Registration"/></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>📊 Customer Dashboard</strong></td>
+    <td align="center"><strong>🛒 Shopping Cart</strong></td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/42efefb2-f138-42b3-9282-761f351fcc1c" width="100%" alt="Customer Dashboard"/></td>
+    <td><img src="https://github.com/user-attachments/assets/49125c4c-23b1-4a88-a069-8f0beda1de92" width="100%" alt="Shopping Cart"/></td>
+  </tr>
+</table>
 
-### Admin Application
+---
 
-| Admin Dashboard | Product Management |
-|---|---|
-| ![Admin](<img width="1920" height="1020" alt="2026-11-30 (7)" src="https://github.com/user-attachments/assets/44a82437-59f4-43f3-b592-12b30547b358" />
-) | ![Products](<img width="1920" height="1020" alt="2026-11-30 (9)" src="https://github.com/user-attachments/assets/4512515a-a661-4f50-9b9b-2e921d7f30af" />
-) |
+## 🛠️ Admin Application
 
+Manage products and monitor application activities through the admin interface.
 
-### Docker Images/Containers
-|---|---|
-| [Docker image] (<img width="1920" height="1020" alt="2026-11-30 (4)" src="https://github.com/user-attachments/assets/3630f174-2730-42b3-876e-31606bd66628" />
-)
+<table>
+  <tr>
+    <td align="center"><strong>📈 Admin Dashboard</strong></td>
+    <td align="center"><strong>📦 Product Management</strong></td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/44a82437-59f4-43f3-b592-12b30547b358" width="100%" alt="Admin Dashboard"/></td>
+    <td><img src="https://github.com/user-attachments/assets/4512515a-a661-4f50-9b9b-2e921d7f30af" width="100%" alt="Product Management"/></td>
+  </tr>
+</table>
+
+---
+
+## 🐳 Docker Deployment
+
+Docker images and container configuration used for application deployment.
+
+<p align="center">
+  <strong>Docker Images & Containers</strong><br/>
+  <img src="https://github.com/user-attachments/assets/3630f174-2730-42b3-876e-31606bd66628" width="85%" alt="Docker Images and Containers"/>
+</p>
 
 
 ## 🏗️ System Architecture
