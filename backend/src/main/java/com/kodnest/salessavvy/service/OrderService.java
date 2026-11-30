@@ -40,7 +40,7 @@ public class OrderService {
      */
     public Map<String, Object> getOrdersForUser(User user) {
         // Fetch all successful order items for the user
-        List<OrderItem> orderItems = OrderItemRepository.findSuccessfulOrderItemsByUserId(user.getUserId());
+        List<OrderItem> orderItems = orderItemRepository.findSuccessfulOrderItemsByUserId(user.getUserId());
 
         // Prepare the response map
         Map<String, Object> response = new HashMap<>();
