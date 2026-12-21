@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import '../assets/styles.css';
+import { API_ENDPOINTS } from '../constants/appConstants';
 
 export default function OrdersPage() {
   const [orders, setOrders] = useState([]);
@@ -15,7 +16,7 @@ export default function OrdersPage() {
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const response = await fetch('/api/orders', {
+        const response = await fetch(API_ENDPOINTS.ORDERS, {
           credentials: 'include',
         });
         const data = await response.json().catch(() => ({}));
@@ -40,7 +41,7 @@ export default function OrdersPage() {
     const fetchCartCount = async () => {
       setIsCartLoading(true);
       try {
-        const response = await fetch(`/api/cart/items/count?username=${encodeURIComponent(username)}`, {
+        const response = await fetch(`${API_ENDPOINTS.CART_ITEM_COUNT}?username=${encodeURIComponent(username)}`, {
           credentials: 'include',
         });
         if (!response.ok) throw new Error(`Request failed with status ${response.status}`);

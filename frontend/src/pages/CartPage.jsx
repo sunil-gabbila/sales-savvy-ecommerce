@@ -3,6 +3,7 @@ import "./CartPage.css";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { useNavigate } from "react-router-dom";
+import { API_ENDPOINTS, ROUTES } from "../constants/appConstants";
 
 const CartPage = () => {
   const [cartItems, setCartItems] = useState([]);
@@ -15,7 +16,7 @@ const CartPage = () => {
   useEffect(() => {
     const fetchCartItems = async () => {
       try {
-        const response = await fetch("/api/cart/items", {
+        const response = await fetch(API_ENDPOINTS.CART_ITEMS, {
           credentials: "include", // Include session cookie
         });
         if (!response.ok) throw new Error("Failed to fetch cart items");
@@ -49,7 +50,7 @@ const CartPage = () => {
   // Remove item from the cart
   const handleRemoveItem = async (productId) => {
     try {
-      const response = await fetch("/api/cart/delete", {
+      const response = await fetch(API_ENDPOINTS.CART_DELETE, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -70,7 +71,7 @@ const CartPage = () => {
         handleRemoveItem(productId);
         return;
       }
-      const response = await fetch("/api/cart/update", {
+      const response = await fetch(API_ENDPOINTS.CART_UPDATE, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -107,7 +108,7 @@ const CartPage = () => {
       };
 
       // Create Razorpay order via backend
-      const response = await fetch("/api/payment/create", {
+      const response = await fetch(API_ENDPOINTS.PAYMENT_CREATE, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -131,7 +132,7 @@ const CartPage = () => {
         handler: async function (response) {
           try {
             // Payment success, verify on backend
-            const verifyResponse = await fetch("/api/payment/verify", {
+            const verifyResponse = await fetch(API_ENDPOINTS.PAYMENT_VERIFY, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               credentials: "include",
@@ -144,7 +145,7 @@ const CartPage = () => {
             const result = await verifyResponse.text();
             if (verifyResponse.ok) {
               alert("Payment verified successfully!");
-              navigate("/customerhome"); // Redirect to Customer Home Page
+              navigate(ROUTES.CUSTOMER_HOME);
             } else {
               alert("Payment verification failed: " + result);
             }

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom'; // Import useNavigate hook
 import useravatar from '../useravatar.png';
 import '../assets/styles.css';
+import { API_ENDPOINTS, ROUTES } from '../constants/appConstants';
 export function ProfileDropdown({ username }) {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate(); // Initialize useNavigate hook
@@ -11,14 +12,14 @@ export function ProfileDropdown({ username }) {
   };
   const handleLogout = async () => {
     try {
-      const response = await fetch('/api/auth/logout', {
+      const response = await fetch(API_ENDPOINTS.LOGOUT, {
         method: 'POST', // Use POST as logout often involves session clearing
         credentials: 'include', // Include credentials like cookies for authentication
       });
 
       if (response.ok) {
         console.log('User successfully logged out');
-        navigate('/'); // Redirect to login page
+        navigate(ROUTES.LOGIN);
       } else {
         console.error('Failed to log out');
       }
@@ -27,7 +28,7 @@ export function ProfileDropdown({ username }) {
     }
   };
   const handleOrdersClick = () => {
-    navigate('/orders'); // Navigate to the orders route
+    navigate(ROUTES.ORDERS);
   };
   return (
     <div className="profile-dropdown">

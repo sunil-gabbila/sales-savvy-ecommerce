@@ -49,12 +49,10 @@ public class AuthController {
             cookie.setSecure(false); // Set to true if using HTTPS
             cookie.setPath("/");
             cookie.setMaxAge(AuthConstants.COOKIE_MAX_AGE_SECONDS);
-            cookie.setDomain("localhost");
             response.addCookie(cookie);
-           // Optional but useful
             
             response.addHeader("Set-Cookie",
-                    String.format("authToken=%s; HttpOnly; Path=/; Max-Age=3600; SameSite=None", token));
+                    String.format("authToken=%s; HttpOnly; Path=/; Max-Age=3600; SameSite=Lax", token));
 
             
             Map<String, Object> responseBody = new HashMap<>();

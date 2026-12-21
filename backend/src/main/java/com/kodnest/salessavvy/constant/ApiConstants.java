@@ -20,6 +20,18 @@ public final class ApiConstants {
     public static final String PAYMENT_CREATE = "/create";
     public static final String PAYMENT_VERIFY = "/verify";
 
+    public static final String API_ADMIN_USER = "/admin/user";
+    public static final String API_ADMIN_PRODUCTS = "/admin/products";
+    public static final String API_ADMIN_BUSINESS = "/admin/business";
+    public static final String ADMIN_USER_MODIFY = "/modify";
+    public static final String ADMIN_USER_GET_BY_ID = "/getbyid";
+    public static final String ADMIN_PRODUCT_ADD = "/add";
+    public static final String ADMIN_PRODUCT_DELETE = "/delete";
+    public static final String ADMIN_BUSINESS_MONTHLY = "/monthly";
+    public static final String ADMIN_BUSINESS_DAILY = "/daily";
+    public static final String ADMIN_BUSINESS_YEARLY = "/yearly";
+    public static final String ADMIN_BUSINESS_OVERALL = "/overall";
+
     public static final String REGISTER_PATH = "/api/users/register";
     public static final String LOGIN_PATH = "/api/auth/login";
     public static final String LOGOUT_PATH = "/api/auth/logout";

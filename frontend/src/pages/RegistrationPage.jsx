@@ -1,6 +1,7 @@
 ﻿// RegistrationPage.jsx
 import React, { useState } from 'react';
 import '../assets/styles.css';
+import { API_ENDPOINTS, ROUTES, ROLES } from '../constants/appConstants';
 
 export default function RegistrationPage() {
   const [username, setUsername] = useState('');
@@ -17,7 +18,7 @@ export default function RegistrationPage() {
     setSuccess(null);
 
     try {
-      const response = await fetch('/api/users/register', {
+      const response = await fetch(API_ENDPOINTS.REGISTER, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -36,16 +37,16 @@ export default function RegistrationPage() {
       if (response.ok) {
         console.log('User registered successfully:', data);
 
-        if (role === 'ADMIN') {
+        if (role === ROLES.ADMIN) {
           setSuccess(
             'Admin registered successfully! Your account has been created. Redirecting to Admin Login...'
           );
 
           setTimeout(() => {
-            window.location.assign('/admin');
+            window.location.assign(ROUTES.ADMIN_LOGIN);
           }, 3000);
         } else {
-          window.location.assign('/');
+          window.location.assign(ROUTES.LOGIN);
         }
       } else {
         throw new Error(data.error || 'Registration failed');

@@ -1,26 +1,29 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+const FRONTEND_PORT = Number(process.env.VITE_PORT || 5174)
+const BACKEND_URL = process.env.VITE_API_PROXY_TARGET || 'http://localhost:9090'
+
 export default defineConfig({
   plugins: [react()],
   server: {
-    port: 5174,
+    port: FRONTEND_PORT,
     strictPort: true,
     proxy: {
       '/api': {
-        target: 'http://localhost:9090',
+        target: BACKEND_URL,
         changeOrigin: true,
       },
       '/admin/user': {
-        target: 'http://localhost:9090',
+        target: BACKEND_URL,
         changeOrigin: true,
       },
       '/admin/products': {
-        target: 'http://localhost:9090',
+        target: BACKEND_URL,
         changeOrigin: true,
       },
       '/admin/business': {
-        target: 'http://localhost:9090',
+        target: BACKEND_URL,
         changeOrigin: true,
       },
     },

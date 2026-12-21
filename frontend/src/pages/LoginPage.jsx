@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../assets/styles.css";
+import { API_ENDPOINTS, ROUTES, ROLES, STORAGE_KEYS } from "../constants/appConstants";
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
@@ -18,7 +19,7 @@ export default function LoginPage() {
     }
 
     try {
-      const response = await fetch("/api/auth/login", {
+      const response = await fetch(API_ENDPOINTS.LOGIN, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -30,14 +31,14 @@ export default function LoginPage() {
       const data = await response.json();
 
       if (response.ok) {
-        if (data.role === "CUSTOMER") {
-          sessionStorage.setItem("role", data.role);
-          navigate("/customerhome");
-        } else if (data.role === "ADMIN") {
-          sessionStorage.setItem("role", data.role);
-          navigate("/admindashboard");
+        if (data.role === ROLES.CUSTOMER) {
+          sessionStorage.setItem(STORAGE_KEYS.ROLE, data.role);
+          navigate(ROUTES.CUSTOMER_HOME);
+        } else if (data.role === ROLES.ADMIN) {
+          sessionStorage.setItem(STORAGE_KEYS.ROLE, data.role);
+          navigate(ROUTES.ADMIN_DASHBOARD);
         } else {
-          navigate("/"); // Redirect to a default page if role is unknown
+          navigate(ROUTES.LOGIN);
         }
       } else {
         const errorMessage =

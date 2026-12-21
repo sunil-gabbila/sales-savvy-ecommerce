@@ -7,10 +7,11 @@ import CartPage from "../pages/CartPage";
 import OrderPage from "../pages/OrderPage";
 import AdminLogin from "../pages/AdminLogin"; 
 import AdminDashboard from "../pages/AdminDashboard";
+import { ROUTES, ROLES, STORAGE_KEYS } from "../constants/appConstants";
 
 const RoleProtectedRoute = ({ role, children }) => {
-  if (sessionStorage.getItem("role") !== role) {
-    return <Navigate to={role === "ADMIN" ? "/admin" : "/"} replace />;
+  if (sessionStorage.getItem(STORAGE_KEYS.ROLE) !== role) {
+    return <Navigate to={role === ROLES.ADMIN ? ROUTES.ADMIN_LOGIN : ROUTES.LOGIN} replace />;
   }
 
   return children;
@@ -19,15 +20,15 @@ const RoleProtectedRoute = ({ role, children }) => {
 const AppRoutes = () => {
   return (
     <Routes>
-      <Route path="/" element={<LoginPage />} />
-      <Route path="/register" element={<RegistrationPage />} />
-      <Route path="/customerhome" element={<RoleProtectedRoute role="CUSTOMER"><CustomerHomePage /></RoleProtectedRoute>} />
-      <Route path="/UserCartPage" element={<RoleProtectedRoute role="CUSTOMER"><CartPage /></RoleProtectedRoute>} />
-      <Route path="/orders" element={<RoleProtectedRoute role="CUSTOMER"><OrderPage /></RoleProtectedRoute>} />
-      <Route path="/admin" element={<AdminLogin />} />
-      <Route path="/admindashboard" element={<RoleProtectedRoute role="ADMIN"><AdminDashboard /></RoleProtectedRoute>} />
-      <Route path="/adminhome" element={<RoleProtectedRoute role="ADMIN"><AdminDashboard /></RoleProtectedRoute>} />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+      <Route path={ROUTES.REGISTER} element={<RegistrationPage />} />
+      <Route path={ROUTES.CUSTOMER_HOME} element={<RoleProtectedRoute role={ROLES.CUSTOMER}><CustomerHomePage /></RoleProtectedRoute>} />
+      <Route path={ROUTES.CART} element={<RoleProtectedRoute role={ROLES.CUSTOMER}><CartPage /></RoleProtectedRoute>} />
+      <Route path={ROUTES.ORDERS} element={<RoleProtectedRoute role={ROLES.CUSTOMER}><OrderPage /></RoleProtectedRoute>} />
+      <Route path={ROUTES.ADMIN_LOGIN} element={<AdminLogin />} />
+      <Route path={ROUTES.ADMIN_DASHBOARD} element={<RoleProtectedRoute role={ROLES.ADMIN}><AdminDashboard /></RoleProtectedRoute>} />
+      <Route path="/adminhome" element={<RoleProtectedRoute role={ROLES.ADMIN}><AdminDashboard /></RoleProtectedRoute>} />
+      <Route path="*" element={<Navigate to={ROUTES.LOGIN} replace />} />
     </Routes>
   );
 };

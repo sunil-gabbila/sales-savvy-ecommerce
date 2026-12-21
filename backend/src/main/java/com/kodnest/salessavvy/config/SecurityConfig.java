@@ -1,7 +1,6 @@
 
 package com.kodnest.salessavvy.config;
 
-import java.util.List;
 import java.util.Arrays;
 
 import org.springframework.context.annotation.Bean;
@@ -37,7 +36,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of(CorsConstants.LOCALHOST_5174, CorsConstants.LOOPBACK_5174, CorsConstants.LOCALHOST_5175));
+        configuration.setAllowedOrigins(Arrays.asList(CorsConstants.ALLOWED_ORIGINS));
         configuration.setAllowedMethods(Arrays.asList(CorsConstants.ALLOWED_METHODS));
         configuration.setAllowedHeaders(Arrays.asList(CorsConstants.ALLOWED_HEADERS));
         configuration.setAllowCredentials(true);

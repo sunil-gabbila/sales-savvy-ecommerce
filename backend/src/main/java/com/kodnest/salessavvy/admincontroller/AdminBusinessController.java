@@ -11,9 +11,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.kodnest.salessavvy.adminservice.AdminBusinessService;
+import com.kodnest.salessavvy.constant.ApiConstants;
 
 @RestController
-@RequestMapping("/admin/business")
+@RequestMapping(ApiConstants.API_ADMIN_BUSINESS)
 public class AdminBusinessController {
 
     private final AdminBusinessService adminBusinessService;
@@ -22,7 +23,7 @@ public class AdminBusinessController {
         this.adminBusinessService = adminBusinessService;
     }
 
-    @GetMapping("/monthly")
+    @GetMapping(ApiConstants.ADMIN_BUSINESS_MONTHLY)
     public ResponseEntity<?> getMonthlyBusiness(@RequestParam int month, @RequestParam int year) {
         try {
             Map<String, Object> businessReport = adminBusinessService.calculateMonthlyBusiness(month, year);
@@ -34,7 +35,7 @@ public class AdminBusinessController {
         }
     }
     
-    @GetMapping("/daily")
+    @GetMapping(ApiConstants.ADMIN_BUSINESS_DAILY)
     public ResponseEntity<?> getDailyBusiness(@RequestParam String date) {
         try {
             LocalDate localDate = LocalDate.parse(date); // Parse the input date string
@@ -49,7 +50,7 @@ public class AdminBusinessController {
     
     
     
-    @GetMapping("/yearly")
+    @GetMapping(ApiConstants.ADMIN_BUSINESS_YEARLY)
     public ResponseEntity<?> getYearlyBusiness(@RequestParam int year) {
         try {
             Map<String, Object> businessReport = adminBusinessService.calculateYearlyBusiness(year);
@@ -62,7 +63,7 @@ public class AdminBusinessController {
     }
     
     
-    @GetMapping("/overall")
+    @GetMapping(ApiConstants.ADMIN_BUSINESS_OVERALL)
     public ResponseEntity<?> getOverallBusiness() {
         try {
             Map<String, Object> overallBusiness = adminBusinessService.calculateOverallBusiness();

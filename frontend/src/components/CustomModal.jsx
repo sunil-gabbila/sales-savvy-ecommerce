@@ -1,6 +1,7 @@
 // CustomModal.jsx
 import React, { useEffect, useState } from "react";
 import "../assets/modalStyles.css";
+import { API_ENDPOINTS } from "../constants/appConstants";
 
 const CustomModal = ({ modalType, onClose, onSubmit, response }) => {
   const [formData, setFormData] = useState({
@@ -506,7 +507,7 @@ const ModifyUserFormComponent = ({ onClose }) => {
 
       if (!userid) return;
 
-      const response = await fetch("/admin/user/getbyid", {
+      const response = await fetch(API_ENDPOINTS.ADMIN_USER_GET_BY_ID, {
         method: "POST",
         credentials: "include",
         headers: {
@@ -539,7 +540,7 @@ const ModifyUserFormComponent = ({ onClose }) => {
     const email = formData.get("email");
     const role = formData.get("role");
 
-    const response = await fetch("/admin/user/modify", {
+    const response = await fetch(API_ENDPOINTS.ADMIN_USER_MODIFY, {
       method: "PUT",
       credentials: "include",
       headers: {
@@ -572,7 +573,7 @@ const ModifyUserFormComponent = ({ onClose }) => {
             id="user-id"
             name="user-id"
             value={userId}
-            onChange={(e) => userId(e.target.value)}
+            onChange={(e) => setUserId(e.target.value)}
           />
         </div>
         <button type="submit">Get User</button>
@@ -591,7 +592,7 @@ const ModifyUserFormComponent = ({ onClose }) => {
               id="user-id"
               name="user-id"
               value="17"
-              readonly
+              readOnly
             />
           </div>
           <div className="modal-form-item">

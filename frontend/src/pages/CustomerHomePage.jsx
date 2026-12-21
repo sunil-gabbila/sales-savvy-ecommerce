@@ -4,6 +4,7 @@ import { ProductList } from '../components/ProductList';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import '../assets/styles.css';
+import { API_ENDPOINTS } from '../constants/appConstants';
 
 export default function CustomerHomePage() {
   const [products, setProducts] = useState([]);
@@ -23,7 +24,7 @@ export default function CustomerHomePage() {
   const fetchProducts = async (category = '') => {
     try {
       const response = await fetch(
-        `/api/products${category ? `?category=${encodeURIComponent(category)}` : ''}`,
+        `${API_ENDPOINTS.PRODUCTS}${category ? `?category=${encodeURIComponent(category)}` : ''}`,
         { credentials: 'include' } // Include authToken as a cookie
       );
       const data = await response.json();
@@ -41,7 +42,7 @@ export default function CustomerHomePage() {
   const fetchCartCount = async () => {
     setIsCartLoading(true); // Set loading state
     try {
-      const response = await fetch(`/api/cart/items/count?username=${encodeURIComponent(username)}`, {
+      const response = await fetch(`${API_ENDPOINTS.CART_ITEM_COUNT}?username=${encodeURIComponent(username)}`, {
         credentials: 'include', // Include authToken as a cookie
       });
       if (!response.ok) {
@@ -68,7 +69,7 @@ export default function CustomerHomePage() {
       return;
     }
     try {
-      const response = await fetch('/api/cart/add', {
+      const response = await fetch(API_ENDPOINTS.CART_ADD, {
         credentials: 'include',
         method: 'POST',
         body: JSON.stringify({ username, productId }), // Include username and productId in the request

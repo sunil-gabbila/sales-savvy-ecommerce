@@ -5,6 +5,7 @@ import { Footer } from "../components/Footer";
 import Logo from "../components/Logo";
 import "../assets/styles.css";
 import CustomModal from "../components/CustomModal";
+import { API_ENDPOINTS, ROUTES, STORAGE_KEYS } from "../constants/appConstants";
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -66,14 +67,14 @@ const AdminDashboard = () => {
 
   const handleLogout = async () => {
     try {
-      const response = await fetch("/api/auth/logout", {
+      const response = await fetch(API_ENDPOINTS.LOGOUT, {
         method: "POST",
         credentials: "include",
       });
       if (response.ok) {
-        sessionStorage.removeItem("role");
+        sessionStorage.removeItem(STORAGE_KEYS.ROLE);
         console.log("User successfully logged out");
-        navigate("/admin");
+        navigate(ROUTES.ADMIN_LOGIN);
       } else {
         console.error("Failed to log out");
       }
@@ -85,7 +86,7 @@ const AdminDashboard = () => {
   // Handlers for each modal action
   const handleAddProductSubmit = async (productData) => {
     try {
-      const response = await fetch("/admin/products/add", {
+      const response = await fetch(API_ENDPOINTS.ADMIN_PRODUCT_ADD, {
         method: "POST",
         credentials: "include",
         headers: {
@@ -104,7 +105,7 @@ const AdminDashboard = () => {
   const handleDeleteProductSubmit = async ({ productId }) => {
     try {
       const response = await fetch(
-        "/admin/products/delete",
+        API_ENDPOINTS.ADMIN_PRODUCT_DELETE,
         {
           method: "DELETE",
           credentials: "include",
@@ -129,7 +130,7 @@ const AdminDashboard = () => {
 
   const handleViewUserSubmit = async ({ userId }) => {
     try {
-      const response = await fetch("/admin/user/getbyid", {
+      const response = await fetch(API_ENDPOINTS.ADMIN_USER_GET_BY_ID, {
         method: "POST",
         credentials: "include",
         headers: {
@@ -159,7 +160,7 @@ const AdminDashboard = () => {
       try {
         console.log("Fetching user details for ID:", data.userId); // Debugging
         const response = await fetch(
-          "/admin/user/getbyid",
+          API_ENDPOINTS.ADMIN_USER_GET_BY_ID,
           {
             method: "POST",
             credentials: "include",
@@ -188,7 +189,7 @@ const AdminDashboard = () => {
       try {
         console.log("Updating user details:", data); // Debugging
         const response = await fetch(
-          "/admin/user/modify",
+          API_ENDPOINTS.ADMIN_USER_MODIFY,
           {
             method: "PUT",
             credentials: "include",
@@ -218,7 +219,7 @@ const AdminDashboard = () => {
   const handleMonthlyBusiness = async (data) => {
     try {
       const response = await fetch(
-        `/admin/business/monthly?month=${data?.month}&year=${data?.year}`,
+        `${API_ENDPOINTS.ADMIN_BUSINESS_MONTHLY}?month=${data?.month}&year=${data?.year}`,
         {
           method: "GET",
           credentials: "include",
@@ -246,7 +247,7 @@ const AdminDashboard = () => {
   const handleDailyBusiness = async (data) => {
     try {
       const response = await fetch(
-        `/admin/business/daily?date=${data?.date}`,
+        `${API_ENDPOINTS.ADMIN_BUSINESS_DAILY}?date=${data?.date}`,
         {
           method: "GET",
           credentials: "include",
@@ -274,7 +275,7 @@ const AdminDashboard = () => {
   const handleYearlyBusiness = async (data) => {
     try {
       const response = await fetch(
-        `/admin/business/yearly?year=${data?.year}`,
+        `${API_ENDPOINTS.ADMIN_BUSINESS_YEARLY}?year=${data?.year}`,
         {
           method: "GET",
           credentials: "include",
@@ -302,7 +303,7 @@ const AdminDashboard = () => {
   const handleOverallBusiness = async () => {
     try {
       const response = await fetch(
-        `/admin/business/overall`,
+        API_ENDPOINTS.ADMIN_BUSINESS_OVERALL,
         {
           method: "GET",
           credentials: "include",
