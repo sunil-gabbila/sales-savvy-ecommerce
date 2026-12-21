@@ -12,11 +12,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.kodnest.salessavvy.adminservice.AdminProductService;
-import com.kodnest.salessavvy.constant.ApiConstants;
 import com.kodnest.salessavvy.entity.Product;
 
 @RestController
-@RequestMapping(ApiConstants.API_ADMIN_PRODUCTS)
+@RequestMapping("/admin/products")
 public class AdminProductController {
 
     private final AdminProductService adminProductService;
@@ -25,7 +24,7 @@ public class AdminProductController {
         this.adminProductService = adminProductService;
     }
 
-    @PostMapping(ApiConstants.ADMIN_PRODUCT_ADD)
+    @PostMapping("/add")
     public ResponseEntity<?> addProduct(@RequestBody Map<String, Object> productRequest) {
         try {
             String name = (String) productRequest.get("name");
@@ -45,7 +44,7 @@ public class AdminProductController {
     }
     
     
-    @DeleteMapping(ApiConstants.ADMIN_PRODUCT_DELETE)
+    @DeleteMapping("/delete")
     public ResponseEntity<?> deleteProduct(@RequestBody Map<String, Integer> requestBody) {
         try {
             Integer productId = requestBody.get("productId");

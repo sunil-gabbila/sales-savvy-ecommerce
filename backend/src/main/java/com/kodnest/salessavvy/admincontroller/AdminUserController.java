@@ -13,18 +13,17 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.kodnest.salessavvy.adminservice.AdminUserService;
-import com.kodnest.salessavvy.constant.ApiConstants;
 import com.kodnest.salessavvy.entity.User;
 
 @RestController
-@RequestMapping(ApiConstants.API_ADMIN_USER)
+@RequestMapping("/admin/user")
 public class AdminUserController {
     private final AdminUserService adminUserService;
     public AdminUserController(AdminUserService adminUserService) {
         this.adminUserService = adminUserService;
     }
 
-    @PutMapping(ApiConstants.ADMIN_USER_MODIFY)
+    @PutMapping("/modify")
     public ResponseEntity<?> modifyUser(@RequestBody Map<String, Object> userRequest) {
     	 try {
              Integer userId = (Integer) userRequest.get("userId");
@@ -47,7 +46,7 @@ public class AdminUserController {
          }
     }
 
-    @PostMapping(ApiConstants.ADMIN_USER_GET_BY_ID)
+    @PostMapping("/getbyid")
     public ResponseEntity<?> getUserById(@RequestBody Map<String, Integer> userRequest) {
     	 try {
              Integer userId = userRequest.get("userId");
