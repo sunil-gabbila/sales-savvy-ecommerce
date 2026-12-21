@@ -2,6 +2,7 @@
 package com.kodnest.salessavvy.config;
 
 import java.util.List;
+import java.util.Arrays;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -12,6 +13,9 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import com.kodnest.salessavvy.constant.ApiConstants;
+import com.kodnest.salessavvy.constant.CorsConstants;
 
 @Configuration
 @EnableWebSecurity
@@ -24,7 +28,7 @@ public class SecurityConfig {
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers("/api/users/register", "/api/auth/login").permitAll()
+                .requestMatchers(ApiConstants.REGISTER_PATH, ApiConstants.LOGIN_PATH).permitAll()
                 .anyRequest().permitAll());
 
         return http.build();
@@ -33,9 +37,9 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("http://localhost:5174", "http://127.0.0.1:5174", "http://localhost:5175"));
-        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        configuration.setAllowedHeaders(List.of("Content-Type", "Authorization"));
+        configuration.setAllowedOrigins(List.of(CorsConstants.LOCALHOST_5174, CorsConstants.LOOPBACK_5174, CorsConstants.LOCALHOST_5175));
+        configuration.setAllowedMethods(Arrays.asList(CorsConstants.ALLOWED_METHODS));
+        configuration.setAllowedHeaders(Arrays.asList(CorsConstants.ALLOWED_HEADERS));
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

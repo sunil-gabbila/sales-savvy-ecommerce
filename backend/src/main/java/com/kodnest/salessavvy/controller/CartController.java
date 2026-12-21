@@ -18,12 +18,16 @@ import org.springframework.web.bind.annotation.RestController;
 import com.kodnest.salessavvy.entity.User;
 import com.kodnest.salessavvy.repository.UserRepository;
 import com.kodnest.salessavvy.service.CartService;
+import com.kodnest.salessavvy.constant.ApiConstants;
+import com.kodnest.salessavvy.constant.CorsConstants;
+import com.kodnest.salessavvy.constant.RequestConstants;
+import com.kodnest.salessavvy.constant.ApplicationConstants;
 
 import jakarta.servlet.http.HttpServletRequest;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5174", allowCredentials = "true")
-@RequestMapping("/api/cart")
+@CrossOrigin(origins = CorsConstants.LOCALHOST_5174, allowCredentials = CorsConstants.ALLOW_CREDENTIALS)
+@RequestMapping(ApiConstants.API_CART)
 public class CartController {
 
     private final CartService cartService;
@@ -36,7 +40,7 @@ public class CartController {
     }
 
     // Fetch userId from username coming from the filter and get cart item count
-    @GetMapping("/items/count")
+    @GetMapping(ApiConstants.CART_ITEM_COUNT)
     public ResponseEntity<Integer> getCartItemCount(@RequestParam String username) {
         // Fetch user by username to get the userId
         User user = userRepository.findByUsername(username)
@@ -48,10 +52,10 @@ public class CartController {
     }
 
     // Fetch all cart items for the user (based on username)
-    @GetMapping("/items")
+    @GetMapping(ApiConstants.CART_ITEMS)
     public ResponseEntity<Map<String, Object>> getCartItems(HttpServletRequest request) {
         // Fetch user by username to get the userId
-    	User user= (User) request.getAttribute("authenticatedUser");
+    	User user= (User) request.getAttribute(RequestConstants.AUTHENTICATED_USER);
      //   User user = userRepository.findByUsername(un)
        //         .orElseThrow(() -> new IllegalArgumentException("User not found with username: " + username));
 
@@ -61,14 +65,16 @@ public class CartController {
     }
 
     // Add an item to the cart
-    @PostMapping("/add")
-    @CrossOrigin(origins = "http://localhost:5174", allowCredentials = "true")
+    @PostMapping(ApiConstants.CART_ADD)
+    @CrossOrigin(origins = CorsConstants.LOCALHOST_5174, allowCredentials = CorsConstants.ALLOW_CREDENTIALS)
     public ResponseEntity<Void> addToCart(@RequestBody Map<String, Object> request) {
-        String username = (String) request.get("username");
-        int productId = (int) request.get("productId");
+        String username = (String) request.get(RequestConstants.USERNAME);
+        int productId = (int) request.get(RequestConstants.PRODUCT_ID);
 
         // Handle quantity: Default to 1 if not provided
-        int quantity = request.containsKey("quantity") ? (int) request.get("quantity") : 1;
+        int quantity = request.containsKey(RequestConstants.QUANTITY)
+                ? (int) request.get(RequestConstants.QUANTITY)
+                : ApplicationConstants.DEFAULT_CART_QUANTITY;
 
         // Fetch the user using username
         User user = userRepository.findByUsername(username)
@@ -80,11 +86,11 @@ public class CartController {
     }
 
     // Update Cart Item Quantity
-    @PutMapping("/update")
+    @PutMapping(ApiConstants.CART_UPDATE)
     public ResponseEntity<Void> updateCartItemQuantity(@RequestBody Map<String, Object> request) {
-        String username = (String) request.get("username");
-        int productId = (int) request.get("productId");
-        int quantity = (int) request.get("quantity");
+        String username = (String) request.get(RequestConstants.USERNAME);
+        int productId = (int) request.get(RequestConstants.PRODUCT_ID);
+        int quantity = (int) request.get(RequestConstants.QUANTITY);
 
         // Fetch the user using username
         User user = userRepository.findByUsername(username)
@@ -96,10 +102,10 @@ public class CartController {
     }
 
     // Delete Cart Item
-    @DeleteMapping("/delete")
+    @DeleteMapping(ApiConstants.CART_DELETE)
     public ResponseEntity<Void> deleteCartItem(@RequestBody Map<String, Object> request) {
-        String username = (String) request.get("username");
-        int productId = (int) request.get("productId");
+        String username = (String) request.get(RequestConstants.USERNAME);
+        int productId = (int) request.get(RequestConstants.PRODUCT_ID);
 
         // Fetch the user using username
         User user = userRepository.findByUsername(username)

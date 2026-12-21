@@ -10,12 +10,17 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.kodnest.salessavvy.entity.User;
 import com.kodnest.salessavvy.service.OrderService;
+import com.kodnest.salessavvy.constant.ApiConstants;
+import com.kodnest.salessavvy.constant.CorsConstants;
+import com.kodnest.salessavvy.constant.MessageConstants;
+import com.kodnest.salessavvy.constant.RequestConstants;
+import com.kodnest.salessavvy.constant.ResponseConstants;
 
 import jakarta.servlet.http.HttpServletRequest;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5174", allowCredentials = "true") // Allow cross-origin requests
-@RequestMapping("/api/orders")
+@CrossOrigin(origins = CorsConstants.LOCALHOST_5174, allowCredentials = CorsConstants.ALLOW_CREDENTIALS)
+@RequestMapping(ApiConstants.API_ORDERS)
 public class OrderController {
 
     private final OrderService orderService;
@@ -34,11 +39,11 @@ public class OrderController {
     public ResponseEntity<Map<String, Object>> getOrdersForUser(HttpServletRequest request) {
         try {
             // Retrieve the authenticated user from the request
-            User authenticatedUser = (User) request.getAttribute("authenticatedUser");
+            User authenticatedUser = (User) request.getAttribute(RequestConstants.AUTHENTICATED_USER);
 
             // Handle unauthenticated requests
             if (authenticatedUser == null) {
-                return ResponseEntity.status(401).body(Map.of("error", "User not authenticated"));
+                return ResponseEntity.status(401).body(Map.of(ResponseConstants.ERROR, MessageConstants.USER_NOT_AUTHENTICATED));
             }
 
             // Fetch orders for the user via the service layer
@@ -48,11 +53,11 @@ public class OrderController {
             return ResponseEntity.ok(response);
         } catch (IllegalArgumentException e) {
             // Handle cases where user details are invalid or missing
-            return ResponseEntity.status(400).body(Map.of("error", e.getMessage()));
+            return ResponseEntity.status(400).body(Map.of(ResponseConstants.ERROR, e.getMessage()));
         } catch (Exception e) {
             // Handle unexpected exceptions
             e.printStackTrace();
-            return ResponseEntity.status(500).body(Map.of("error", "An unexpected error occurred"));
+            return ResponseEntity.status(500).body(Map.of(ResponseConstants.ERROR, MessageConstants.UNEXPECTED_ERROR));
         }
     }
 }

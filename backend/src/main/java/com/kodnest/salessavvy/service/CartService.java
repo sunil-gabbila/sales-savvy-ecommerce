@@ -16,6 +16,9 @@ import com.kodnest.salessavvy.repository.CartRepository;
 import com.kodnest.salessavvy.repository.ProductImageRepository;
 import com.kodnest.salessavvy.repository.ProductRepository;
 import com.kodnest.salessavvy.repository.UserRepository;
+import com.kodnest.salessavvy.constant.MessageConstants;
+import com.kodnest.salessavvy.constant.ResponseConstants;
+import com.kodnest.salessavvy.constant.ApplicationConstants;
 
 @Service
 public class CartService {
@@ -69,10 +72,10 @@ public class CartService {
 		// Create a response map to hold the cart details
 		Map<String, Object> response = new HashMap<>();
 		User user = userRepository.findById(userId)
-				.orElseThrow(() -> new IllegalArgumentException("User not found"));
+				.orElseThrow(() -> new IllegalArgumentException(MessageConstants.USER_NOT_FOUND));
 
-		response.put("username", user.getUsername());
-		response.put("role", user.getRole().toString());
+		response.put(ResponseConstants.USERNAME, user.getUsername());
+		response.put(ResponseConstants.ROLE, user.getRole().toString());
 
 		// List to hold the product details
 		List<Map<String, Object>> products = new ArrayList<>();
@@ -93,17 +96,17 @@ public class CartService {
 				imageUrl = productImages.get(0).getImageUrl();
 			} else {
 				// Set a default image if no images are available
-				imageUrl = "default-image-url";  // You can replace this with your default image URL
+				imageUrl = ApplicationConstants.DEFAULT_IMAGE_URL;
 			}
 
 			// Populate product details into the map
-			productDetails.put("product_id", product.getProductId());
-			productDetails.put("image_url", imageUrl);
-			productDetails.put("name", product.getName());
-			productDetails.put("description", product.getDescription());
-			productDetails.put("price_per_unit", product.getPrice());
-			productDetails.put("quantity", cartItem.getQuantity());
-			productDetails.put("total_price", cartItem.getQuantity() * product.getPrice().doubleValue());
+			productDetails.put(ResponseConstants.PRODUCT_ID, product.getProductId());
+			productDetails.put(ResponseConstants.IMAGE_URL, imageUrl);
+			productDetails.put(ResponseConstants.NAME, product.getName());
+			productDetails.put(ResponseConstants.DESCRIPTION, product.getDescription());
+			productDetails.put(ResponseConstants.PRICE_PER_UNIT, product.getPrice());
+			productDetails.put(ResponseConstants.QUANTITY, cartItem.getQuantity());
+			productDetails.put(ResponseConstants.TOTAL_PRICE, cartItem.getQuantity() * product.getPrice().doubleValue());
 
 			// Add the product details to the products list
 			products.add(productDetails);
@@ -114,11 +117,11 @@ public class CartService {
 
 		// Prepare the final cart response
 		Map<String, Object> cart = new HashMap<>();
-		cart.put("products", products);
-		cart.put("overall_total_price", overallTotalPrice);
+		cart.put(ResponseConstants.PRODUCTS, products);
+		cart.put(ResponseConstants.OVERALL_TOTAL_PRICE, overallTotalPrice);
 
 		// Add the cart details to the response
-		response.put("cart", cart);
+		response.put(ResponseConstants.CART, cart);
 
 		return response;
 	}

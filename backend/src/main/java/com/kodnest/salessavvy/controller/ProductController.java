@@ -15,12 +15,17 @@ import org.springframework.web.bind.annotation.RestController;
 import com.kodnest.salessavvy.entity.Product;
 import com.kodnest.salessavvy.entity.User;
 import com.kodnest.salessavvy.service.ProductService;
+import com.kodnest.salessavvy.constant.ApiConstants;
+import com.kodnest.salessavvy.constant.CorsConstants;
+import com.kodnest.salessavvy.constant.MessageConstants;
+import com.kodnest.salessavvy.constant.RequestConstants;
+import com.kodnest.salessavvy.constant.ResponseConstants;
 
 import jakarta.servlet.http.HttpServletRequest;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5174", allowCredentials = "true")
-@RequestMapping("/api/products")
+@CrossOrigin(origins = CorsConstants.LOCALHOST_5174, allowCredentials = CorsConstants.ALLOW_CREDENTIALS)
+@RequestMapping(ApiConstants.API_PRODUCTS)
 public class ProductController {
 
     private final ProductService productService;
@@ -35,9 +40,9 @@ public class ProductController {
             HttpServletRequest request) {
         try {
             // Retrieve authenticated user from the request attribute set by the filter
-            User authenticatedUser = (User) request.getAttribute("authenticatedUser");
+            User authenticatedUser = (User) request.getAttribute(RequestConstants.AUTHENTICATED_USER);
             if (authenticatedUser == null) {
-                return ResponseEntity.status(401).body(Map.of("error", "Unauthorized access"));
+                return ResponseEntity.status(401).body(Map.of(ResponseConstants.ERROR, MessageConstants.UNAUTHORIZED_ACCESS));
             }
 
             // Fetch products based on the category filter
@@ -48,27 +53,27 @@ public class ProductController {
             
             // Add user info
             Map<String, String> userInfo = new HashMap<>();
-            userInfo.put("name", authenticatedUser.getUsername());
-            userInfo.put("role", authenticatedUser.getRole().name());
-            response.put("user", userInfo);
+            userInfo.put(ResponseConstants.NAME, authenticatedUser.getUsername());
+            userInfo.put(ResponseConstants.ROLE, authenticatedUser.getRole().name());
+            response.put(ResponseConstants.USER, userInfo);
 
             // Add product details
             List<Map<String, Object>> productList = new ArrayList<>();
             for (Product product : products) {
                 Map<String, Object> productDetails = new HashMap<>();
                 productDetails.put("product_id", product.getProductId());
-                productDetails.put("name", product.getName());
-                productDetails.put("description", product.getDescription());
-                productDetails.put("price", product.getPrice());
-                productDetails.put("stock", product.getStock());
+                productDetails.put(ResponseConstants.NAME, product.getName());
+                productDetails.put(ResponseConstants.DESCRIPTION, product.getDescription());
+                productDetails.put(ResponseConstants.PRICE, product.getPrice());
+                productDetails.put(ResponseConstants.STOCK, product.getStock());
 
                 // Fetch product images
                 List<String> images = productService.getProductImages(product.getProductId());
-                productDetails.put("images", images);
+                productDetails.put(ResponseConstants.IMAGES, images);
 
                 productList.add(productDetails);
             }
-            response.put("products", productList);
+            response.put(ResponseConstants.PRODUCTS, productList);
 
             return ResponseEntity.ok(response);
         } catch (RuntimeException e) {

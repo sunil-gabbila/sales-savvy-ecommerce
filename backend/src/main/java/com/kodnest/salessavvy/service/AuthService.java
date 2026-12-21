@@ -15,6 +15,8 @@ import com.kodnest.salessavvy.entity.JWTToken;
 import com.kodnest.salessavvy.entity.User;
 import com.kodnest.salessavvy.repository.JWTTokenRepository;
 import com.kodnest.salessavvy.repository.UserRepository;
+import com.kodnest.salessavvy.constant.AuthConstants;
+import com.kodnest.salessavvy.constant.MessageConstants;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -38,18 +40,18 @@ public class AuthService {
         this.passwordEncoder = new BCryptPasswordEncoder();
 
         // Ensure the key length is at least 64 bytes
-        if (jwtSecret.getBytes(StandardCharsets.UTF_8).length < 64) {
-            throw new IllegalArgumentException("JWT_SECRET in application.properties must be at least 64 bytes long for HS512.");
+        if (jwtSecret.getBytes(StandardCharsets.UTF_8).length < AuthConstants.JWT_MINIMUM_SECRET_BYTES) {
+            throw new IllegalArgumentException(AuthConstants.JWT_SECRET_CONFIGURATION_ERROR);
         }
         this.SIGNING_KEY = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
     }
 
     public User authenticate(String username, String password) {
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("Invalid username or password"));
+                .orElseThrow(() -> new RuntimeException(MessageConstants.INVALID_USERNAME_OR_PASSWORD));
 
         if (!passwordEncoder.matches(password, user.getPassword())) {
-            throw new RuntimeException("Invalid username or password");
+            throw new RuntimeException(MessageConstants.INVALID_USERNAME_OR_PASSWORD);
         }
         return user;
     }
@@ -74,9 +76,9 @@ public class AuthService {
     private String generateNewToken(User user) {
         return Jwts.builder()
                 .setSubject(user.getUsername())
-                .claim("role", user.getRole().name())
+                .claim(AuthConstants.JWT_ROLE_CLAIM, user.getRole().name())
                 .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + 3600000)) // 1 hour
+                .setExpiration(new Date(System.currentTimeMillis() + AuthConstants.JWT_EXPIRATION_MILLIS))
                 .signWith(SIGNING_KEY, SignatureAlgorithm.HS512)
                 .compact();
     }

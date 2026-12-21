@@ -18,12 +18,18 @@ import com.kodnest.salessavvy.entity.User;
 import com.kodnest.salessavvy.repository.UserRepository;
 import com.kodnest.salessavvy.service.PaymentService;
 import com.razorpay.RazorpayException;
+import com.kodnest.salessavvy.constant.ApiConstants;
+import com.kodnest.salessavvy.constant.CorsConstants;
+import com.kodnest.salessavvy.constant.MessageConstants;
+import com.kodnest.salessavvy.constant.RequestConstants;
+import com.kodnest.salessavvy.constant.ResponseConstants;
+import com.kodnest.salessavvy.constant.ApplicationConstants;
 
 import jakarta.servlet.http.HttpServletRequest;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5174", allowCredentials = "true")
-@RequestMapping("/api/payment")
+@CrossOrigin(origins = CorsConstants.LOCALHOST_5174, allowCredentials = CorsConstants.ALLOW_CREDENTIALS)
+@RequestMapping(ApiConstants.API_PAYMENT)
 public class PaymentController {
 
     private final PaymentService paymentService;
@@ -41,28 +47,28 @@ public class PaymentController {
      * @param request HttpServletRequest for authenticated user
      * @return ResponseEntity with Razorpay Order ID
      */
-    @PostMapping("/create")
+    @PostMapping(ApiConstants.PAYMENT_CREATE)
     public ResponseEntity<Map<String, Object>> createPaymentOrder(@RequestBody Map<String, Object> requestBody, HttpServletRequest request) {
         try {
             // Fetch authenticated user
-            User user = (User) request.getAttribute("authenticatedUser");
+            User user = (User) request.getAttribute(RequestConstants.AUTHENTICATED_USER);
             if (user == null) {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                        .body(Map.of("error", "User not authenticated"));
+                        .body(Map.of(ResponseConstants.ERROR, MessageConstants.USER_NOT_AUTHENTICATED));
             }
 
             // Extract totalAmount and cartItems from the request body
-            BigDecimal totalAmount = new BigDecimal(requestBody.get("totalAmount").toString());
-            List<Map<String, Object>> cartItemsRaw = (List<Map<String, Object>>) requestBody.get("cartItems");
+            BigDecimal totalAmount = new BigDecimal(requestBody.get(RequestConstants.TOTAL_AMOUNT).toString());
+            List<Map<String, Object>> cartItemsRaw = (List<Map<String, Object>>) requestBody.get(RequestConstants.CART_ITEMS);
 
             // Convert cartItemsRaw to List<OrderItem>
             List<OrderItem> cartItems = cartItemsRaw.stream().map(item -> {
                 OrderItem orderItem = new OrderItem();
-                orderItem.setProductId((Integer) item.get("productId"));
-                orderItem.setQuantity((Integer) item.get("quantity"));
-                BigDecimal pricePerUnit = new BigDecimal(item.get("price").toString());
+                orderItem.setProductId((Integer) item.get(RequestConstants.PRODUCT_ID));
+                orderItem.setQuantity((Integer) item.get(RequestConstants.QUANTITY));
+                BigDecimal pricePerUnit = new BigDecimal(item.get(RequestConstants.PRICE).toString());
                 orderItem.setPricePerUnit(pricePerUnit);
-                orderItem.setTotalPrice(pricePerUnit.multiply(BigDecimal.valueOf((Integer) item.get("quantity"))));
+                orderItem.setTotalPrice(pricePerUnit.multiply(BigDecimal.valueOf((Integer) item.get(RequestConstants.QUANTITY))));
                 return orderItem;
             }).collect(Collectors.toList());
 
@@ -71,18 +77,18 @@ public class PaymentController {
             String razorpayOrderId = paymentService.createOrder(user.getUserId(), totalAmount, cartItems);
 
             return ResponseEntity.ok(Map.of(
-                    "orderId", razorpayOrderId,
-                    "keyId", paymentService.getRazorpayKeyId(),
-                    "amount", totalAmount.multiply(BigDecimal.valueOf(100)).intValueExact(),
-                    "currency", "INR"));
+                    ResponseConstants.ORDER_ID, razorpayOrderId,
+                    ResponseConstants.KEY_ID, paymentService.getRazorpayKeyId(),
+                    ResponseConstants.AMOUNT, totalAmount.multiply(BigDecimal.valueOf(ApplicationConstants.PAISA_PER_RUPEE)).intValueExact(),
+                    ResponseConstants.CURRENCY, ApplicationConstants.CURRENCY_INR));
         } catch (RazorpayException e) {
             e.printStackTrace();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "Error creating Razorpay order: " + e.getMessage()));
+                    .body(Map.of(ResponseConstants.ERROR, MessageConstants.RAZORPAY_ORDER_ERROR + ": " + e.getMessage()));
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                    .body(Map.of("error", "Invalid request data: " + e.getMessage()));
+                    .body(Map.of(ResponseConstants.ERROR, MessageConstants.INVALID_REQUEST + ": " + e.getMessage()));
         }
     }
 
@@ -92,31 +98,31 @@ public class PaymentController {
      * @param request HttpServletRequest for authenticated user
      * @return ResponseEntity with success or failure message
      */
-    @PostMapping("/verify")
+    @PostMapping(ApiConstants.PAYMENT_VERIFY)
     public ResponseEntity<String> verifyPayment(@RequestBody Map<String, Object> requestBody, HttpServletRequest request) {
         try {
             // Fetch authenticated user
-            User user = (User) request.getAttribute("authenticatedUser");
+            User user = (User) request.getAttribute(RequestConstants.AUTHENTICATED_USER);
             if (user == null) {
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User not authenticated");
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(MessageConstants.USER_NOT_AUTHENTICATED);
             }
             int userId=user.getUserId();
             // Extract Razorpay payment details from the request body
-            String razorpayOrderId = (String) requestBody.get("razorpayOrderId");
-            String razorpayPaymentId = (String) requestBody.get("razorpayPaymentId");
-            String razorpaySignature = (String) requestBody.get("razorpaySignature");
+            String razorpayOrderId = (String) requestBody.get(RequestConstants.RAZORPAY_ORDER_ID);
+            String razorpayPaymentId = (String) requestBody.get(RequestConstants.RAZORPAY_PAYMENT_ID);
+            String razorpaySignature = (String) requestBody.get(RequestConstants.RAZORPAY_SIGNATURE);
 
             // Call the payment service to verify the payment
             boolean isVerified = paymentService.verifyPayment(razorpayOrderId, razorpayPaymentId, razorpaySignature,userId);
 
             if (isVerified) {
-                return ResponseEntity.ok("Payment verified successfully");
+                return ResponseEntity.ok(MessageConstants.PAYMENT_VERIFIED_SUCCESSFULLY);
             } else {
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Payment verification failed");
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(MessageConstants.PAYMENT_VERIFICATION_FAILED);
             }
         } catch (Exception e) {
             e.printStackTrace();
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error verifying payment: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(MessageConstants.PAYMENT_ERROR + ": " + e.getMessage());
         }
     }
 }

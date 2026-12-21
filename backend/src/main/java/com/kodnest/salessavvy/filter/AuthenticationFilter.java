@@ -11,6 +11,10 @@ import com.kodnest.salessavvy.entity.Role;
 import com.kodnest.salessavvy.entity.User;
 import com.kodnest.salessavvy.repository.UserRepository;
 import com.kodnest.salessavvy.service.AuthService;
+import com.kodnest.salessavvy.constant.ApiConstants;
+import com.kodnest.salessavvy.constant.CorsConstants;
+import com.kodnest.salessavvy.constant.MessageConstants;
+import com.kodnest.salessavvy.constant.RequestConstants;
 
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
@@ -29,16 +33,6 @@ public class AuthenticationFilter implements Filter {
     private final AuthService authService;
     private final UserRepository userRepository;
 
-    private static final String[] ALLOWED_ORIGINS = {
-        "http://localhost:5174",
-        "http://127.0.0.1:5174"
-    };
-
-    private static final String[] UNAUTHENTICATED_PATHS = {
-        "/api/users/register",
-        "/api/auth/login"
-    };
-
     public AuthenticationFilter(AuthService authService, UserRepository userRepository) {
     	System.out.println("Filter Started.");
         this.authService = authService;
@@ -53,7 +47,7 @@ public class AuthenticationFilter implements Filter {
         } catch (Exception e) {
             logger.error("Unexpected error in AuthenticationFilter", e);
             sendErrorResponse((HttpServletResponse) response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
-                    "Internal server error");
+                    MessageConstants.INTERNAL_SERVER_ERROR);
         }
     }
 
@@ -66,7 +60,7 @@ public class AuthenticationFilter implements Filter {
         logger.info("Request URI: {}", requestURI);
 
         // Allow unauthenticated paths
-        if (Arrays.asList(UNAUTHENTICATED_PATHS).contains(requestURI)) {
+        if (Arrays.asList(ApiConstants.UNAUTHENTICATED_PATHS).contains(requestURI)) {
             chain.doFilter(request, response);
             return;
         }
@@ -99,26 +93,26 @@ public class AuthenticationFilter implements Filter {
         logger.info("Authenticated User: {}, Role: {}", authenticatedUser.getUsername(), role);
 
         // Role-based access control
-        if (requestURI.startsWith("/admin/") && role != Role.ADMIN) {
+        if (requestURI.startsWith(ApiConstants.ADMIN_PATH_PREFIX) && role != Role.ADMIN) {
             sendErrorResponse(httpResponse, HttpServletResponse.SC_FORBIDDEN, "Forbidden: Admin access required");
             return;
         }
 
-        if (requestURI.startsWith("/api/")
-            && !"/api/auth/logout".equals(requestURI)
+        if (requestURI.startsWith(ApiConstants.API_PATH_PREFIX)
+            && !ApiConstants.LOGOUT_PATH.equals(requestURI)
             && role != Role.CUSTOMER) {
             sendErrorResponse(httpResponse, HttpServletResponse.SC_FORBIDDEN, "Forbidden: Customer access required");
             return;
         }
 
         // Attach user details to request
-        httpRequest.setAttribute("authenticatedUser", authenticatedUser);
+        httpRequest.setAttribute(RequestConstants.AUTHENTICATED_USER, authenticatedUser);
         chain.doFilter(request, response);
     }
 
     private void setCORSHeaders(HttpServletRequest request, HttpServletResponse response) {
         String origin = request.getHeader("Origin");
-        if (Arrays.asList(ALLOWED_ORIGINS).contains(origin)) {
+        if (Arrays.asList(CorsConstants.ALLOWED_ORIGINS).contains(origin)) {
             response.setHeader("Access-Control-Allow-Origin", origin);
         }
         response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
@@ -136,7 +130,7 @@ public class AuthenticationFilter implements Filter {
         Cookie[] cookies = request.getCookies();
         if (cookies != null) {
             return Arrays.stream(cookies)
-                    .filter(cookie -> "authToken".equals(cookie.getName()))
+                    .filter(cookie -> RequestConstants.AUTH_TOKEN_COOKIE.equals(cookie.getName()))
                     .map(Cookie::getValue)
                     .findFirst()
                     .orElse(null);
