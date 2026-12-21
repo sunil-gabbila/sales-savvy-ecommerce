@@ -25,7 +25,6 @@ public final class ApiConstants {
     public static final String LOGOUT_PATH = "/api/auth/logout";
     public static final String ADMIN_PATH_PREFIX = "/admin/";
     public static final String API_PATH_PREFIX = "/api/";
-    public static final String ALL_PATHS = "/**";
     public static final String[] UNAUTHENTICATED_PATHS = {
         REGISTER_PATH,
         LOGIN_PATH
